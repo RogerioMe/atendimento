@@ -1,0 +1,212 @@
+PLANO DE TESTES - BANCO DE DADOS
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o funcionamento do banco de dados do Sistema de Atendimento UPA,
+garantindo a integridade, persistência, consistência e recuperação das informações
+armazenadas nas tabelas do sistema.
+
+Escopo:
+- Requisitos Funcionais: Inserção, consulta, atualização e integridade dos dados.
+- Requisitos Não Funcionais: Desempenho, confiabilidade, segurança e disponibilidade.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o banco de dados faz (armazenamento, recuperação e consistência das informações).
+
+-------------------------------------------------------------------------------
+CT-09: TESTE FUNCIONAL - INSERÇÃO DE DADOS
+-------------------------------------------------------------------------------
+
+[CT-09.1] Inserção de paciente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Banco de dados disponível.
+- Passos:
+  1. Cadastrar um novo paciente.
+- Resultado Esperado: O registro deve ser gravado corretamente na tabela pacientes.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-09.2] Inserção de triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente previamente cadastrado.
+- Passos:
+  1. Registrar uma triagem para o paciente.
+- Resultado Esperado: O registro deve ser gravado corretamente na tabela triagens.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-09.3] Inserção de atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente previamente cadastrado.
+- Passos:
+  1. Registrar um atendimento.
+- Resultado Esperado: O registro deve ser gravado corretamente na tabela atendimentos.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+CT-10: TESTE FUNCIONAL - CONSULTAS
+-------------------------------------------------------------------------------
+
+[CT-10.1] Consulta por ID do paciente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente cadastrado.
+- Passos:
+  1. Consultar o paciente pelo ID.
+- Resultado Esperado: O sistema deve retornar apenas o paciente correspondente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-10.2] Consulta no relatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existirem pacientes cadastrados.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: As informações exibidas devem corresponder aos dados armazenados no banco.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+CT-11: TESTE FUNCIONAL - INTEGRIDADE DOS DADOS
+-------------------------------------------------------------------------------
+
+[CT-11.1] Atendimento para paciente inexistente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Banco disponível.
+- Passos:
+  1. Informar um ID inexistente.
+  2. Registrar atendimento.
+- Resultado Esperado: O banco deve impedir o registro (caso exista chave estrangeira).
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-11.2] Triagem para paciente inexistente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Banco disponível.
+- Passos:
+  1. Informar um ID inexistente.
+  2. Registrar triagem.
+- Resultado Esperado: O banco deve impedir o registro.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-11.3] CPF duplicado
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente com CPF cadastrado.
+- Passos:
+  1. Tentar cadastrar outro paciente utilizando o mesmo CPF.
+- Resultado Esperado: O sistema deve impedir a duplicidade.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-11.4] Persistência dos dados
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Dados cadastrados.
+- Passos:
+  1. Encerrar o sistema.
+  2. Abrir novamente.
+  3. Consultar os registros.
+- Resultado Esperado: Todos os dados devem permanecer armazenados.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o banco de dados opera (Desempenho, Confiabilidade, Segurança e Disponibilidade).
+
+-------------------------------------------------------------------------------
+CT-12: TESTE NÃO FUNCIONAL - DESEMPENHO E CONFIABILIDADE
+-------------------------------------------------------------------------------
+
+[CT-12.1] Tempo de inserção
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Banco disponível.
+- Passos:
+  1. Inserir um paciente.
+- Resultado Esperado: A gravação deve ocorrer em tempo aceitável.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-12.2] Tempo de consulta
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Banco contendo registros.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: A consulta deve retornar os dados rapidamente.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-12.3] Recuperação após falha
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Banco de dados reiniciado.
+- Passos:
+  1. Reiniciar o banco.
+  2. Consultar os registros.
+- Resultado Esperado: Os dados devem permanecer íntegros.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-12.4] Falha de conexão
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Banco desligado.
+- Passos:
+  1. Tentar cadastrar um paciente.
+- Resultado Esperado: O sistema deve apresentar mensagem de erro sem encerrar inesperadamente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-12.5] Consistência dos dados
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Diversos registros cadastrados.
+- Passos:
+  1. Consultar pacientes.
+  2. Consultar triagens.
+  3. Consultar atendimentos.
+- Resultado Esperado: Os relacionamentos entre as tabelas devem permanecer consistentes.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-12.6] Disponibilidade do banco
+- Tipo de Teste: NÃO FUNCIONAL (Disponibilidade)
+- Pré-condição: Sistema em operação.
+- Passos:
+  1. Executar operações consecutivas de cadastro, triagem e atendimento.
+- Resultado Esperado: O banco deve permanecer disponível durante toda a execução.
+- Prioridade: Média
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (O que o banco faz):
+  * Inserção de dados -> CT-09.1, CT-09.2, CT-09.3
+  * Consultas -> CT-10.1, CT-10.2
+  * Integridade dos dados -> CT-11.1, CT-11.2, CT-11.3
+  * Persistência -> CT-11.4
+
+- Categoria NÃO FUNCIONAL (Como o banco opera):
+  * Desempenho -> CT-12.1, CT-12.2
+  * Confiabilidade -> CT-12.3, CT-12.4, CT-12.5
+  * Disponibilidade -> CT-12.6
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): O banco de dados deve armazenar, recuperar e manter a integridade das informações corretamente, responder às consultas em tempo aceitável e permanecer disponível durante as operações do sistema.
+
+- Reprovado (Fail): Ocorrência de perda de dados, inconsistências entre tabelas, falhas de integridade referencial, lentidão excessiva, indisponibilidade do banco ou erros de conexão sem tratamento adequado.

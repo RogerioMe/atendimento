@@ -1,0 +1,205 @@
+PLANO DE TESTES - MÓDULO ATENDIMENTO
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o comportamento funcional da tela de Atendimento,
+garantindo o registro correto das informações médicas do paciente,
+bem como validar aspectos de usabilidade, acessibilidade, desempenho
+e persistência dos dados.
+
+Escopo:
+- Requisitos Funcionais: Registro do atendimento, validação dos campos e gravação dos dados.
+- Requisitos Não Funcionais: Acessibilidade (TAB e Enter), Usabilidade, Desempenho e Confiabilidade.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o sistema faz (regras de negócio e funcionalidades).
+
+-------------------------------------------------------------------------------
+CT-05: TESTE FUNCIONAL - REGISTRO DE ATENDIMENTO
+-------------------------------------------------------------------------------
+
+[CT-05.1] Registro de atendimento com dados válidos
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela "Atendimento".
+- Passos:
+  1. Informar um ID de paciente válido.
+  2. Informar o nome do médico.
+  3. Informar o diagnóstico.
+  4. Informar a prescrição.
+  5. Selecionar um status.
+  6. Clicar no botão "Registrar Atendimento".
+- Resultado Esperado: O sistema deve registrar o atendimento com sucesso e exibir uma mensagem de confirmação.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-05.2] Campo ID do Paciente obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Deixar o campo ID do Paciente vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o ID do paciente é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-05.3] Paciente inexistente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Informar um ID inexistente.
+  2. Preencher os demais campos corretamente.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o paciente não foi encontrado.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-05.4] Campo Nome do Médico obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Deixar o campo Nome do Médico vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o nome do médico é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-05.5] Campo Diagnóstico obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Deixar o campo Diagnóstico vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o diagnóstico é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-05.6] Campo Prescrição obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Deixar o campo Prescrição vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que a prescrição é obrigatória.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-05.7] Campo Status obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Não selecionar um status.
+  2. Preencher os demais campos.
+  3. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o status é obrigatório.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-05.8] Funcionamento do botão Registrar Atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar no botão "Registrar Atendimento".
+- Resultado Esperado: O sistema deve gravar os dados do atendimento e concluir o registro com sucesso.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o sistema opera (Acessibilidade, Usabilidade, Desempenho e Confiabilidade).
+
+-------------------------------------------------------------------------------
+CT-06: TESTE NÃO FUNCIONAL - ACESSIBILIDADE E USABILIDADE
+-------------------------------------------------------------------------------
+
+[CT-06.1] Ordem de foco utilizando TAB
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade / Usabilidade)
+- Pré-condição: Usuário na tela de Atendimento.
+- Passos:
+  1. Pressionar a tecla TAB repetidamente.
+- Resultado Esperado: O foco deve seguir a sequência:
+  ID do Paciente → Nome do Médico → Diagnóstico → Prescrição → Status → Botão Registrar Atendimento.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-06.2] Acionamento do botão Registrar Atendimento utilizando Enter
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Foco posicionado no botão "Registrar Atendimento".
+- Passos:
+  1. Navegar utilizando TAB.
+  2. Pressionar Enter.
+- Resultado Esperado: O sistema deve registrar o atendimento sem necessidade do uso do mouse.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-06.3] Tempo de resposta do registro
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O atendimento deve ser registrado em tempo aceitável, sem lentidão ou travamentos.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-06.4] Usabilidade da tela de Atendimento
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Tela de Atendimento aberta.
+- Passos:
+  1. Navegar pelos campos.
+  2. Editar as informações.
+- Resultado Esperado: Os campos devem permitir edição normalmente, apresentar boa legibilidade e facilitar o preenchimento.
+- Prioridade: Baixa
+
+-------------------------------------------------------------------------------
+
+[CT-06.5] Tratamento de falha na conexão com o banco de dados
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Banco de dados indisponível.
+- Passos:
+  1. Preencher todos os campos.
+  2. Clicar em "Registrar Atendimento".
+- Resultado Esperado: O sistema deve exibir uma mensagem de erro e não encerrar inesperadamente a aplicação.
+- Prioridade: Alta
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (O que o sistema faz):
+  * Registro de atendimento -> CT-05.1
+  * Validação do ID do Paciente -> CT-05.2 e CT-05.3
+  * Validação do Nome do Médico -> CT-05.4
+  * Validação do Diagnóstico -> CT-05.5
+  * Validação da Prescrição -> CT-05.6
+  * Validação do Status -> CT-05.7
+  * Funcionamento do botão Registrar Atendimento -> CT-05.8
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera):
+  * Acessibilidade (TAB e Enter) -> CT-06.1 e CT-06.2
+  * Desempenho -> CT-06.3
+  * Usabilidade -> CT-06.4
+  * Confiabilidade (Falha de banco de dados) -> CT-06.5
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): Todos os testes funcionais de alta prioridade executados com sucesso, o atendimento registrado corretamente no banco de dados e os testes de acessibilidade, usabilidade e desempenho aprovados.
+
+- Reprovado (Fail): O sistema permitir registros inválidos, não validar campos obrigatórios, não gravar o atendimento, apresentar falhas de conexão sem tratamento, lentidão excessiva ou impossibilitar a navegação utilizando apenas o teclado.

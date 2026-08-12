@@ -1,0 +1,178 @@
+PLANO DE TESTES - INTEGRAÇÃO ENTRE MÓDULOS
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar a integração entre os módulos do Sistema de Atendimento UPA,
+garantindo que as informações cadastradas sejam compartilhadas corretamente
+entre Cadastro, Triagem, Atendimento, Relatório e Banco de Dados.
+
+Escopo:
+- Requisitos Funcionais: Fluxo completo entre os módulos.
+- Requisitos Não Funcionais: Desempenho, Confiabilidade e Consistência dos dados.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam o fluxo completo do sistema e a comunicação entre os módulos.
+
+-------------------------------------------------------------------------------
+CT-13: TESTE FUNCIONAL - FLUXO COMPLETO DO PACIENTE
+-------------------------------------------------------------------------------
+
+[CT-13.1] Cadastro → Triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Sistema em funcionamento.
+- Passos:
+  1. Cadastrar um paciente.
+  2. Abrir a tela de Triagem.
+  3. Informar o ID do paciente.
+- Resultado Esperado: O paciente deve estar disponível para registro da triagem.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-13.2] Cadastro → Triagem → Atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente cadastrado.
+- Passos:
+  1. Registrar a triagem.
+  2. Abrir a tela Atendimento.
+  3. Registrar o atendimento.
+- Resultado Esperado: O atendimento deve ser registrado para o paciente correto.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-13.3] Cadastro → Triagem → Atendimento → Relatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente com cadastro, triagem e atendimento registrados.
+- Passos:
+  1. Abrir o módulo Relatório.
+  2. Gerar o relatório.
+- Resultado Esperado: O relatório deve apresentar todas as informações do paciente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-13.4] Atualização automática do relatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Novo atendimento registrado.
+- Passos:
+  1. Registrar um atendimento.
+  2. Gerar novamente o relatório.
+- Resultado Esperado: O relatório deve apresentar imediatamente os novos dados.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-13.5] Exclusão ou alteração de registros
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente cadastrado.
+- Passos:
+  1. Alterar ou excluir um registro (caso permitido pelo sistema).
+  2. Gerar o relatório.
+- Resultado Esperado: O relatório deve refletir corretamente as alterações realizadas.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-13.6] Fluxo de múltiplos pacientes
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Sistema disponível.
+- Passos:
+  1. Cadastrar vários pacientes.
+  2. Registrar triagem e atendimento para cada um.
+  3. Gerar o relatório.
+- Resultado Esperado: Cada paciente deve possuir apenas suas próprias informações.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam como os módulos trabalham em conjunto.
+
+-------------------------------------------------------------------------------
+CT-14: TESTE NÃO FUNCIONAL - DESEMPENHO E CONFIABILIDADE
+-------------------------------------------------------------------------------
+
+[CT-14.1] Tempo de integração entre módulos
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Sistema em funcionamento.
+- Passos:
+  1. Cadastrar um paciente.
+  2. Registrar triagem.
+  3. Registrar atendimento.
+  4. Gerar relatório.
+- Resultado Esperado: Todas as operações devem ocorrer em tempo aceitável.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-14.2] Persistência dos dados entre módulos
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Fluxo completo realizado.
+- Passos:
+  1. Fechar o sistema.
+  2. Abrir novamente.
+  3. Gerar o relatório.
+- Resultado Esperado: Todos os registros devem permanecer disponíveis.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-14.3] Consistência das informações
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Diversos registros cadastrados.
+- Passos:
+  1. Comparar os dados exibidos no relatório com os dados armazenados no banco.
+- Resultado Esperado: As informações devem ser idênticas.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-14.4] Falha em um módulo
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Simular falha durante o registro de triagem ou atendimento.
+- Passos:
+  1. Executar o fluxo normalmente.
+  2. Interromper uma das operações.
+- Resultado Esperado: O sistema deve tratar o erro sem comprometer os demais módulos.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-14.5] Operações consecutivas
+- Tipo de Teste: NÃO FUNCIONAL (Estabilidade)
+- Pré-condição: Sistema em funcionamento.
+- Passos:
+  1. Executar diversos cadastros, triagens, atendimentos e relatórios em sequência.
+- Resultado Esperado: O sistema deve permanecer estável durante toda a execução.
+- Prioridade: Média
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (Integração entre módulos):
+  * Cadastro → Triagem -> CT-13.1
+  * Triagem → Atendimento -> CT-13.2
+  * Atendimento → Relatório -> CT-13.3
+  * Atualização automática -> CT-13.4
+  * Alteração de registros -> CT-13.5
+  * Fluxo de múltiplos pacientes -> CT-13.6
+
+- Categoria NÃO FUNCIONAL (Como os módulos interagem):
+  * Desempenho -> CT-14.1
+  * Persistência -> CT-14.2
+  * Consistência -> CT-14.3
+  * Confiabilidade -> CT-14.4
+  * Estabilidade -> CT-14.5
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): Todos os módulos devem trocar informações corretamente, mantendo a integridade dos dados durante todo o fluxo (Cadastro → Triagem → Atendimento → Relatório → Banco de Dados), sem perda de informações ou inconsistências.
+
+- Reprovado (Fail): Ocorrência de falhas na comunicação entre módulos, perda de dados, inconsistências no relatório, interrupções no fluxo ou erros que comprometam a continuidade das operações.

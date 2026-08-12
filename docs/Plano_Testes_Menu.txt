@@ -1,0 +1,106 @@
+PLANO DE TESTES - MÓDULO DE NAVEGAÇÃO E MENU
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o comportamento funcional do menu principal (rotas e direcionamentos)
+e o comportamento não funcional (usabilidade e acessibilidade via teclado).
+
+Escopo:
+- Requisitos Funcionais: Navegação e Redirecionamento de botões.
+- Requisitos Não Funcionais: Acessibilidade (Tecla TAB, Enter) e Usabilidade (Teclas de Atalho).
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o sistema faz (funcionalidades e rotas).
+
+-------------------------------------------------------------------------------
+CT-01: TESTE FUNCIONAL - REDIRECIONAMENTO DE LINKS E NAVEGAÇÃO
+-------------------------------------------------------------------------------
+[CT-01.1] Navegação para Cadastro de Paciente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela inicial do sistema.
+- Passos:
+  1. Localizar o menu principal.
+  2. Clicar no botão "Cadastro de Paciente".
+- Resultado Esperado: O sistema deve redirecionar o usuário para a tela/URL correspondente ao Cadastro de Pacientes sem falhas de rota (ex: 404, 500).
+- Prioridade: Alta
+
+[CT-01.2] Navegação para Triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela inicial do sistema.
+- Passos:
+  1. Localizar o menu principal.
+  2. Clicar no botão "Triagem".
+- Resultado Esperado: O sistema deve redirecionar o usuário para a tela/URL do módulo de Triagem.
+- Prioridade: Alta
+
+[CT-01.3] Navegação para Atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela inicial do sistema.
+- Passos:
+  1. Localizar o menu principal.
+  2. Clicar no botão "Atendimento".
+- Resultado Esperado: O sistema deve redirecionar o usuário para a tela/URL do módulo de Atendimento.
+- Prioridade: Alta
+
+[CT-01.4] Navegação para Relatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela inicial do sistema.
+- Passos:
+  1. Localizar o menu principal.
+  2. Clicar no botão "Relatório".
+- Resultado Esperado: O sistema deve redirecionar o usuário para a tela/URL do módulo de Relatórios.
+- Prioridade: Média
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o sistema opera (Acessibilidade, Usabilidade e Ergonomia).
+
+-------------------------------------------------------------------------------
+CT-02: TESTE NÃO FUNCIONAL - ACESSIBILIDADE E USABILIDADE VIA TECLADO
+-------------------------------------------------------------------------------
+[CT-02.1] Ordem de Foco via Tecla TAB
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade / Usabilidade)
+- Pré-condição: Usuário na tela inicial do sistema.
+- Passos:
+  1. Pressionar a tecla TAB repetidamente para navegar pelos elementos da tela.
+- Resultado Esperado: O foco visual deve alternar de forma sequencial e lógica entre os botões (ex.: Cadastro de Paciente -> Triagem -> Atendimento -> Relatório).
+- Prioridade: Média
+
+[CT-02.2] Acionamento via Tecla Enter
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Usuário com foco navegado até o botão desejado (ex: "Triagem").
+- Passos:
+  1. Utilizar a tecla TAB até posicionar o foco no botão "Triagem".
+  2. Pressionar a tecla Enter.
+- Resultado Esperado: O botão selecionado deve ser acionado respondendo ao teclado sem a necessidade do uso do mouse.
+- Prioridade: Média
+
+[CT-02.3] Atalhos de Teclado Específicos (F1, F2, etc.)
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade / Produtividade)
+- Pré-condição: Usuário autenticado na tela inicial.
+- Passos:
+  1. Pressionar a tecla de atalho mapeada (ex.: F1 para Cadastro, F2 para Triagem).
+- Resultado Esperado: O sistema deve responder acionando imediatamente a funcionalidade ou tela vinculada ao atalho rápido.
+- Prioridade: Média / Baixa
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+- Categoria FUNCIONAL (O que o sistema faz):
+  * Redirecionamento de Links -> CT-01.1, CT-01.2, CT-01.3, CT-01.4
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera):
+  * Acessibilidade (Navegação via teclado TAB/Enter) -> CT-02.1, CT-02.2
+  * Usabilidade (Atalhos de teclado F1/F2) -> CT-02.3
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): 100% dos testes funcionais de alta prioridade executados com sucesso e aprovação nos testes não funcionais de acessibilidade sem retenção/travamento de foco ("keyboard trap").
+- Reprovado (Fail): Presença de links quebrados, falhas no redirecionamento ou impossibilidade de navegar utilizando apenas o teclado.

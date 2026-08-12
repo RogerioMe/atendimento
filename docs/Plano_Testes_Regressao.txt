@@ -1,0 +1,187 @@
+PLANO DE TESTES - REGRESSÃO
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Garantir que alterações, correções ou novas funcionalidades não
+introduzam falhas nas funcionalidades já existentes do Sistema de Atendimento UPA.
+
+Escopo:
+- Requisitos Funcionais: Validação das funcionalidades existentes após modificações.
+- Requisitos Não Funcionais: Validação da estabilidade, desempenho e integridade do sistema.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes executados após alterações no sistema para garantir que funcionalidades existentes continuem operando corretamente.
+
+-------------------------------------------------------------------------------
+CT-15: TESTE FUNCIONAL - REGRESSÃO
+-------------------------------------------------------------------------------
+
+[CT-15.1] Regressão do Menu Principal
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Sistema atualizado.
+- Passos:
+  1. Acessar o menu principal.
+  2. Clicar em Cadastro.
+  3. Clicar em Triagem.
+  4. Clicar em Atendimento.
+  5. Clicar em Relatório.
+- Resultado Esperado: Todas as telas devem abrir corretamente, sem erros.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.2] Regressão do Cadastro de Pacientes
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Sistema atualizado.
+- Passos:
+  1. Cadastrar um novo paciente.
+- Resultado Esperado: O cadastro deve ser realizado normalmente e gravado no banco de dados.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.3] Regressão da Triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente cadastrado.
+- Passos:
+  1. Registrar uma triagem.
+- Resultado Esperado: A triagem deve ser registrada corretamente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.4] Regressão do Atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente com triagem registrada.
+- Passos:
+  1. Registrar um atendimento.
+- Resultado Esperado: O atendimento deve ser gravado corretamente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.5] Regressão do Relatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existirem registros cadastrados.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: Todas as informações devem ser exibidas corretamente.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.6] Regressão da Integração entre módulos
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Sistema atualizado.
+- Passos:
+  1. Cadastrar um paciente.
+  2. Registrar triagem.
+  3. Registrar atendimento.
+  4. Gerar relatório.
+- Resultado Esperado: Todo o fluxo deve funcionar corretamente sem perda de informações.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-15.7] Regressão da Persistência dos Dados
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Registros existentes.
+- Passos:
+  1. Encerrar o sistema.
+  2. Abrir novamente.
+  3. Consultar os registros.
+- Resultado Esperado: Todos os dados devem permanecer armazenados.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes executados para garantir que alterações não afetem o desempenho, estabilidade e usabilidade do sistema.
+
+-------------------------------------------------------------------------------
+CT-16: TESTE NÃO FUNCIONAL - ESTABILIDADE E DESEMPENHO
+-------------------------------------------------------------------------------
+
+[CT-16.1] Desempenho após atualização
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Sistema atualizado.
+- Passos:
+  1. Executar o fluxo completo do sistema.
+- Resultado Esperado: O tempo de resposta deve permanecer dentro do esperado.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-16.2] Estabilidade da aplicação
+- Tipo de Teste: NÃO FUNCIONAL (Estabilidade)
+- Pré-condição: Sistema em funcionamento.
+- Passos:
+  1. Executar repetidamente os módulos Cadastro, Triagem, Atendimento e Relatório.
+- Resultado Esperado: O sistema não deve apresentar travamentos ou encerramentos inesperados.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-16.3] Integridade do banco de dados
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Dados cadastrados.
+- Passos:
+  1. Consultar pacientes.
+  2. Consultar triagens.
+  3. Consultar atendimentos.
+- Resultado Esperado: Nenhum registro deve ser perdido ou corrompido.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-16.4] Navegação utilizando teclado
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Sistema atualizado.
+- Passos:
+  1. Navegar utilizando TAB.
+  2. Acionar botões utilizando Enter.
+- Resultado Esperado: A navegação deve permanecer funcionando corretamente.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-16.5] Tratamento de erros
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Simular falha de conexão com o banco de dados.
+- Passos:
+  1. Tentar cadastrar um paciente.
+  2. Registrar uma triagem.
+  3. Registrar um atendimento.
+- Resultado Esperado: O sistema deve exibir mensagens de erro apropriadas e permanecer estável.
+- Prioridade: Alta
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (Funcionalidades validadas na regressão):
+  * Menu Principal -> CT-15.1
+  * Cadastro -> CT-15.2
+  * Triagem -> CT-15.3
+  * Atendimento -> CT-15.4
+  * Relatório -> CT-15.5
+  * Integração -> CT-15.6
+  * Persistência dos Dados -> CT-15.7
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera após alterações):
+  * Desempenho -> CT-16.1
+  * Estabilidade -> CT-16.2
+  * Integridade do Banco -> CT-16.3
+  * Acessibilidade -> CT-16.4
+  * Confiabilidade -> CT-16.5
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): Todas as funcionalidades existentes devem continuar operando corretamente após alterações no sistema, mantendo a integridade dos dados, a estabilidade da aplicação, o desempenho esperado e a correta integração entre os módulos.
+
+- Reprovado (Fail): Qualquer funcionalidade previamente validada deixar de funcionar, ocorrer perda de dados, inconsistências entre módulos, degradação significativa de desempenho ou falhas de estabilidade após modificações no sistema.

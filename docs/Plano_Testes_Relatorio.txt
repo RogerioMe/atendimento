@@ -1,0 +1,215 @@
+PLANO DE TESTES - MÓDULO RELATÓRIO
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o comportamento funcional da tela de Relatório,
+garantindo a exibição correta das informações dos pacientes,
+triagens e atendimentos, bem como validar aspectos de usabilidade,
+acessibilidade, desempenho e integridade dos dados apresentados.
+
+Escopo:
+- Requisitos Funcionais: Geração e exibição do relatório dos pacientes.
+- Requisitos Não Funcionais: Acessibilidade, Usabilidade, Desempenho e Confiabilidade.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o sistema faz (consultas e exibição de dados).
+
+-------------------------------------------------------------------------------
+CT-07: TESTE FUNCIONAL - GERAÇÃO DE RELATÓRIO
+-------------------------------------------------------------------------------
+
+[CT-07.1] Gerar relatório com registros existentes
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir pelo menos um paciente cadastrado.
+- Passos:
+  1. Abrir a tela "Relatório".
+  2. Clicar no botão "Gerar Relatório".
+- Resultado Esperado: O sistema deve listar todos os pacientes cadastrados juntamente com as informações disponíveis.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-07.2] Exibir dados completos do paciente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente com cadastro, triagem e atendimento registrados.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: O relatório deve apresentar:
+  - ID
+  - Nome
+  - CPF
+  - Data de nascimento
+  - Sintomas
+  - Nível de risco
+  - Setor
+  - Nome do médico
+  - Diagnóstico
+  - Prescrição
+  - Status
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-07.3] Paciente sem triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente cadastrado sem registro de triagem.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: O paciente deve aparecer no relatório mesmo sem possuir dados de triagem.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-07.4] Paciente sem atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Existir paciente cadastrado com triagem, mas sem atendimento.
+- Passos:
+  1. Gerar o relatório.
+- Resultado Esperado: O paciente deve aparecer normalmente e os campos do atendimento devem permanecer vazios.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-07.5] Atualização do relatório após novo cadastro
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Novo paciente cadastrado.
+- Passos:
+  1. Cadastrar um paciente.
+  2. Abrir o relatório.
+  3. Gerar o relatório.
+- Resultado Esperado: O novo paciente deve aparecer imediatamente na listagem.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-07.6] Atualização após registro de triagem
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente possuir triagem registrada.
+- Passos:
+  1. Registrar uma triagem.
+  2. Gerar o relatório.
+- Resultado Esperado: O nível de risco e o setor devem ser exibidos corretamente.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-07.7] Atualização após registro de atendimento
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Paciente possuir atendimento registrado.
+- Passos:
+  1. Registrar um atendimento.
+  2. Gerar o relatório.
+- Resultado Esperado: O médico, diagnóstico, prescrição e status devem ser exibidos corretamente.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-07.8] Relatório sem registros
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Banco de dados sem pacientes cadastrados.
+- Passos:
+  1. Abrir o relatório.
+  2. Gerar o relatório.
+- Resultado Esperado: O sistema deve informar que não existem registros ou apresentar relatório vazio sem erros.
+- Prioridade: Média
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o sistema opera (Usabilidade, Acessibilidade, Desempenho e Confiabilidade).
+
+-------------------------------------------------------------------------------
+CT-08: TESTE NÃO FUNCIONAL - USABILIDADE E DESEMPENHO
+-------------------------------------------------------------------------------
+
+[CT-08.1] Acionamento do botão Gerar Relatório
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Usuário na tela de Relatório.
+- Passos:
+  1. Posicionar o foco no botão "Gerar Relatório".
+  2. Pressionar Enter.
+- Resultado Esperado: O relatório deve ser gerado sem utilização do mouse.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-08.2] Ordem de foco utilizando TAB
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Tela de Relatório aberta.
+- Passos:
+  1. Pressionar TAB repetidamente.
+- Resultado Esperado: O foco deve navegar corretamente entre a área do relatório e o botão "Gerar Relatório".
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-08.3] Tempo de geração do relatório
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Existirem registros cadastrados.
+- Passos:
+  1. Clicar em "Gerar Relatório".
+- Resultado Esperado: O relatório deve ser exibido em tempo aceitável, sem lentidão ou travamentos.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-08.4] Legibilidade das informações
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Relatório gerado.
+- Passos:
+  1. Visualizar os dados exibidos.
+- Resultado Esperado: Os dados devem estar organizados, legíveis e separados corretamente.
+- Prioridade: Baixa
+
+-------------------------------------------------------------------------------
+
+[CT-08.5] Funcionamento da barra de rolagem
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Relatório contendo muitos registros.
+- Passos:
+  1. Gerar o relatório.
+  2. Utilizar a barra de rolagem.
+- Resultado Esperado: Deve ser possível visualizar todos os registros sem perda de informações.
+- Prioridade: Baixa
+
+-------------------------------------------------------------------------------
+
+[CT-08.6] Falha na conexão com o banco de dados
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Banco de dados indisponível.
+- Passos:
+  1. Abrir a tela de relatório.
+  2. Clicar em "Gerar Relatório".
+- Resultado Esperado: O sistema deve apresentar mensagem de erro e continuar funcionando sem encerramento inesperado.
+- Prioridade: Alta
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (O que o sistema faz):
+  * Gerar relatório -> CT-07.1
+  * Exibir dados completos -> CT-07.2
+  * Paciente sem triagem -> CT-07.3
+  * Paciente sem atendimento -> CT-07.4
+  * Atualização após cadastro -> CT-07.5
+  * Atualização após triagem -> CT-07.6
+  * Atualização após atendimento -> CT-07.7
+  * Relatório sem registros -> CT-07.8
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera):
+  * Acessibilidade (TAB e Enter) -> CT-08.1 e CT-08.2
+  * Desempenho -> CT-08.3
+  * Usabilidade -> CT-08.4 e CT-08.5
+  * Confiabilidade -> CT-08.6
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): O relatório deve apresentar corretamente os dados cadastrados no banco de dados, permitindo a visualização dos pacientes, triagens e atendimentos sem erros, além de atender aos requisitos de acessibilidade, usabilidade e desempenho.
+
+- Reprovado (Fail): O sistema apresentar dados inconsistentes, deixar de exibir registros existentes, gerar informações incorretas, apresentar lentidão excessiva, falhas na consulta ao banco de dados ou impedir a utilização da tela por meio do teclado.

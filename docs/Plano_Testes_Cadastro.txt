@@ -1,0 +1,178 @@
+PLANO DE TESTES - MÓDULO CADASTRAR PACIENTE
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o comportamento funcional da tela de Cadastro de Paciente
+e o comportamento não funcional relacionado à usabilidade, acessibilidade
+e desempenho da tela.
+
+Escopo:
+- Requisitos Funcionais: Cadastro de paciente, validação dos campos e gravação dos dados.
+- Requisitos Não Funcionais: Acessibilidade (TAB e Enter), Usabilidade e Tempo de Resposta.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o sistema faz (regras de negócio e funcionalidades).
+
+-------------------------------------------------------------------------------
+CT-01: TESTE FUNCIONAL - CADASTRO DE PACIENTE
+-------------------------------------------------------------------------------
+
+[CT-01.1] Cadastro de paciente com dados válidos
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela "Cadastrar Paciente".
+- Passos:
+  1. Informar um Nome válido.
+  2. Informar um CPF válido.
+  3. Informar a Data de Nascimento no formato AAAA-MM-DD.
+  4. Informar os sintomas do paciente.
+  5. Clicar no botão "Salvar".
+- Resultado Esperado: O sistema deve cadastrar o paciente com sucesso e exibir uma mensagem de confirmação.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-01.2] Campo Nome obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de cadastro.
+- Passos:
+  1. Deixar o campo Nome vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o cadastro e informar que o campo Nome é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-01.3] Campo CPF obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de cadastro.
+- Passos:
+  1. Preencher todos os campos, exceto CPF.
+  2. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o cadastro e informar que o CPF é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-01.4] CPF inválido
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de cadastro.
+- Passos:
+  1. Informar um CPF inválido.
+  2. Preencher os demais campos corretamente.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve rejeitar o CPF informado e apresentar mensagem de erro.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-01.5] Data de nascimento inválida
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de cadastro.
+- Passos:
+  1. Informar uma data em formato incorreto ou inexistente.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve validar o formato AAAA-MM-DD e impedir o cadastro caso a data seja inválida.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-01.6] Campo Sintomas obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de cadastro.
+- Passos:
+  1. Preencher todos os campos.
+  2. Deixar o campo Sintomas vazio.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve informar que o preenchimento do campo Sintomas é obrigatório.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-01.7] Funcionamento do botão Salvar
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar no botão "Salvar".
+- Resultado Esperado: O sistema deve gravar os dados do paciente e concluir o cadastro com sucesso.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o sistema opera (Acessibilidade, Usabilidade e Desempenho).
+
+-------------------------------------------------------------------------------
+CT-02: TESTE NÃO FUNCIONAL - ACESSIBILIDADE E USABILIDADE
+-------------------------------------------------------------------------------
+
+[CT-02.1] Ordem de foco utilizando TAB
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade / Usabilidade)
+- Pré-condição: Usuário na tela "Cadastrar Paciente".
+- Passos:
+  1. Pressionar a tecla TAB repetidamente.
+- Resultado Esperado: O foco deve seguir a sequência:
+  Nome → CPF → Data de Nascimento → Sintomas → Botão Salvar.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-02.2] Acionamento do botão Salvar utilizando Enter
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Foco posicionado no botão "Salvar".
+- Passos:
+  1. Navegar utilizando TAB.
+  2. Pressionar Enter.
+- Resultado Esperado: O sistema deve executar o cadastro sem necessidade do uso do mouse.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-02.3] Tempo de resposta do cadastro
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar em "Salvar".
+- Resultado Esperado: O cadastro deve ser concluído em tempo aceitável, sem lentidão ou travamentos.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-02.4] Usabilidade dos campos
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Tela de cadastro aberta.
+- Passos:
+  1. Preencher os campos.
+  2. Corrigir informações digitadas.
+- Resultado Esperado: Os campos devem permitir edição normalmente, apresentar boa legibilidade e facilitar o preenchimento.
+- Prioridade: Baixa
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (O que o sistema faz):
+  * Cadastro de paciente -> CT-01.1
+  * Validação do Nome -> CT-01.2
+  * Validação do CPF -> CT-01.3 e CT-01.4
+  * Validação da Data de Nascimento -> CT-01.5
+  * Validação dos Sintomas -> CT-01.6
+  * Funcionamento do botão Salvar -> CT-01.7
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera):
+  * Acessibilidade (TAB e Enter) -> CT-02.1 e CT-02.2
+  * Desempenho -> CT-02.3
+  * Usabilidade -> CT-02.4
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): Todos os testes funcionais de alta prioridade executados com sucesso, os dados do paciente gravados corretamente e os testes de acessibilidade e desempenho aprovados.
+
+- Reprovado (Fail): O sistema permitir cadastro com dados inválidos, não validar campos obrigatórios, apresentar falhas no salvamento, lentidão excessiva ou impossibilitar a navegação utilizando apenas o teclado.

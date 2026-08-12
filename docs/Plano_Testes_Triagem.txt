@@ -1,0 +1,176 @@
+PLANO DE TESTES - MÓDULO TRIAGEM
+(CLASSIFICAÇÃO: FUNCIONAL VS. NÃO FUNCIONAL)
+
+
+1. VISÃO GERAL
+--------------
+Objetivo: Validar o comportamento funcional da tela de Triagem, garantindo o
+registro correto das informações do paciente, bem como validar aspectos de
+usabilidade, acessibilidade e desempenho da funcionalidade.
+
+Escopo:
+- Requisitos Funcionais: Registro da triagem, validação dos campos e gravação dos dados.
+- Requisitos Não Funcionais: Acessibilidade (TAB e Enter), Usabilidade e Tempo de Resposta.
+
+
+2. TESTES FUNCIONAIS
+--------------------
+Definição: Testes que validam O QUE o sistema faz (regras de negócio e funcionalidades).
+
+-------------------------------------------------------------------------------
+CT-03: TESTE FUNCIONAL - REGISTRO DE TRIAGEM
+-------------------------------------------------------------------------------
+
+[CT-03.1] Registro de triagem com dados válidos
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário autenticado e na tela "Triagem".
+- Passos:
+  1. Informar um ID de paciente válido.
+  2. Selecionar um nível de risco.
+  3. Informar o setor de atendimento.
+  4. Clicar no botão "Salvar".
+- Resultado Esperado: O sistema deve registrar a triagem com sucesso e exibir uma mensagem de confirmação.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-03.2] Campo ID do Paciente obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Triagem.
+- Passos:
+  1. Deixar o campo ID do Paciente vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o ID do paciente é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-03.3] Paciente inexistente
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Triagem.
+- Passos:
+  1. Informar um ID inexistente.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o registro da triagem e informar que o paciente não foi encontrado.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-03.4] Campo Nível de Risco obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Triagem.
+- Passos:
+  1. Não selecionar o nível de risco.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o nível de risco é obrigatório.
+- Prioridade: Alta
+
+-------------------------------------------------------------------------------
+
+[CT-03.5] Campo Setor obrigatório
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Usuário na tela de Triagem.
+- Passos:
+  1. Deixar o campo Setor vazio.
+  2. Preencher os demais campos.
+  3. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve impedir o registro e informar que o campo Setor é obrigatório.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-03.6] Funcionamento do botão Salvar
+- Tipo de Teste: FUNCIONAL
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar no botão "Salvar".
+- Resultado Esperado: O sistema deve gravar os dados da triagem e concluir o registro com sucesso.
+- Prioridade: Alta
+
+
+3. TESTES NÃO FUNCIONAIS
+------------------------
+Definição: Testes que validam COMO o sistema opera (Acessibilidade, Usabilidade e Desempenho).
+
+-------------------------------------------------------------------------------
+CT-04: TESTE NÃO FUNCIONAL - ACESSIBILIDADE E USABILIDADE
+-------------------------------------------------------------------------------
+
+[CT-04.1] Ordem de foco utilizando TAB
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade / Usabilidade)
+- Pré-condição: Usuário na tela de Triagem.
+- Passos:
+  1. Pressionar a tecla TAB repetidamente.
+- Resultado Esperado: O foco deve seguir a sequência:
+  ID do Paciente → Nível de Risco → Setor → Botão Salvar.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-04.2] Acionamento do botão Salvar utilizando Enter
+- Tipo de Teste: NÃO FUNCIONAL (Acessibilidade)
+- Pré-condição: Foco posicionado no botão "Salvar".
+- Passos:
+  1. Navegar utilizando TAB.
+  2. Pressionar Enter.
+- Resultado Esperado: O sistema deve registrar a triagem sem necessidade do uso do mouse.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-04.3] Tempo de resposta da gravação
+- Tipo de Teste: NÃO FUNCIONAL (Desempenho)
+- Pré-condição: Todos os campos preenchidos corretamente.
+- Passos:
+  1. Clicar em "Salvar".
+- Resultado Esperado: O registro da triagem deve ser concluído em tempo aceitável, sem lentidão ou travamentos.
+- Prioridade: Média
+
+-------------------------------------------------------------------------------
+
+[CT-04.4] Usabilidade da tela de Triagem
+- Tipo de Teste: NÃO FUNCIONAL (Usabilidade)
+- Pré-condição: Tela de Triagem aberta.
+- Passos:
+  1. Navegar entre os campos.
+  2. Preencher e alterar as informações.
+- Resultado Esperado: Os campos devem permitir edição normalmente, possuir boa legibilidade e facilitar o preenchimento.
+- Prioridade: Baixa
+
+-------------------------------------------------------------------------------
+
+[CT-04.5] Tratamento de erro de conexão com o banco de dados
+- Tipo de Teste: NÃO FUNCIONAL (Confiabilidade)
+- Pré-condição: Banco de dados indisponível.
+- Passos:
+  1. Preencher os campos da triagem.
+  2. Clicar em "Salvar".
+- Resultado Esperado: O sistema deve exibir uma mensagem de erro e não encerrar inesperadamente a aplicação.
+- Prioridade: Alta
+
+
+4. MATRIZ DE RASTREABILIDADE
+----------------------------
+
+- Categoria FUNCIONAL (O que o sistema faz):
+  * Registro da triagem -> CT-03.1
+  * Validação do ID do Paciente -> CT-03.2 e CT-03.3
+  * Validação do Nível de Risco -> CT-03.4
+  * Validação do Setor -> CT-03.5
+  * Funcionamento do botão Salvar -> CT-03.6
+
+- Categoria NÃO FUNCIONAL (Como o sistema opera):
+  * Acessibilidade (TAB e Enter) -> CT-04.1 e CT-04.2
+  * Desempenho -> CT-04.3
+  * Usabilidade -> CT-04.4
+  * Confiabilidade (Falha de banco de dados) -> CT-04.5
+
+
+5. CRITÉRIOS DE ACEITAÇÃO E CONCLUSÃO
+--------------------------------------
+- Aprovado (Pass): Todos os testes funcionais de alta prioridade executados com sucesso, a triagem registrada corretamente no banco de dados e os testes de acessibilidade, usabilidade e desempenho aprovados.
+
+- Reprovado (Fail): O sistema permitir registros inválidos, não validar campos obrigatórios, não gravar a triagem, apresentar falhas de conexão sem tratamento, lentidão excessiva ou impossibilitar a navegação utilizando apenas o teclado.
